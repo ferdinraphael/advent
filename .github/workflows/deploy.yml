@@ -1,0 +1,61 @@
+name: Build and deploy Advent Companion
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # ~12:10 AM Indian time. GitHub may delay scheduled runs.
+    - cron: '40 18 * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: advent-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Expand initial source into editable files
+        if: hashFiles('advent-source.zip.b64') != ''
+        run: |
+          base64 --decode advent-source.zip.b64 > /tmp/advent-source.zip
+          unzip -oq /tmp/advent-source.zip -d .
+          rm -f advent-source.zip.b64 .github/workflows/pages.yml
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import editable Advent Companion Astro project'
+          git push origin HEAD:main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Test launch and date gating
+        run: npm test
+      - name: Build static pages for released dates
+        run: npm run build
+        env:
+          PUBLIC_BASE: /advent-companion/
+          PUBLIC_SITE: https://ferdinraphael.github.io
+          TZ: Asia/Kolkata
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
