@@ -8,8 +8,7 @@ const { day } = Astro.props;
 ---
 <main class="home" id="home">
   <div class="hero">
-    <p class="season">{day.seasonLabel}</p>
-    <h1 class="theme">{day.theme}</h1>
+    <h1 class="season">{day.seasonLabel}</h1>
     {day.art.kind === 'advent-wreath' ? (
       <AdventWreath week={day.art.week as 1 | 2 | 3 | 4} />
     ) : (
@@ -19,7 +18,6 @@ const { day } = Astro.props;
         </div>
       )
     )}
-    <p class="art-caption">{day.art.caption}</p>
   </div>
   <div class="rule" aria-hidden="true"></div>
   <p class="thought-label">A thought for today</p>
