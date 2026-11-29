@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-30",
+  "season": "advent",
+  "seasonLabel": "First Week of Advent",
+  "observance": "Monday · Advent Week 1",
+  "theme": "Walking in hope",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 1,
+    "caption": "One light · one step at a time"
+  },
+  "thought": "As we wait for Christ, even our ordinary steps can lead us toward His light.",
+  "source": {
+    "reference": "Isaiah 2:5",
+    "url": "https://www.biblegateway.com/passage/?search=Isaiah%202%3A5&version=NRSVCE"
+  },
+  "visualColor": "violet"
+}

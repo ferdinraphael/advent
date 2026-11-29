@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04",
+  "season": "advent",
+  "seasonLabel": "First Week of Advent",
+  "observance": "Friday · Advent Week 1",
+  "theme": "A different kind of peace",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 1,
+    "caption": "One light · peace takes root"
+  },
+  "thought": "God promises a peace that reaches beyond our fears and changes how we live together.",
+  "source": {
+    "reference": "Isaiah 11:1-9",
+    "url": "https://www.biblegateway.com/passage/?search=Isaiah%2011%3A1-9&version=NRSVCE"
+  }
+}

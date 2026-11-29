@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-03",
+  "season": "advent",
+  "seasonLabel": "First Week of Advent",
+  "observance": "Thursday · Advent Week 1",
+  "theme": "Held in His care",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 1,
+    "caption": "One light · a tender promise"
+  },
+  "thought": "The One we await knows the weary, the little ones, and those who need a gentle hand.",
+  "source": {
+    "reference": "Isaiah 40:10-11",
+    "url": "https://www.biblegateway.com/passage/?search=Isaiah%2040%3A10-11&version=NRSVCE"
+  }
+}

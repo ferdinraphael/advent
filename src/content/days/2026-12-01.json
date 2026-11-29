@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "season": "advent",
+  "seasonLabel": "First Week of Advent",
+  "observance": "Tuesday · Advent Week 1",
+  "theme": "The promise of light",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 1,
+    "caption": "One light · a promise in the darkness"
+  },
+  "thought": "Long before Bethlehem, God promised that darkness would not have the final word.",
+  "source": {
+    "reference": "Isaiah 9:2-7",
+    "url": "https://www.biblegateway.com/passage/?search=Isaiah%209%3A2-7&version=NRSVCE"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-10",
+  "season": "advent",
+  "seasonLabel": "Second Week of Advent",
+  "observance": "Thursday · Advent Week 2",
+  "theme": "Come as you are",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 2,
+    "caption": "Two lights · a gentle invitation"
+  },
+  "thought": "We need not arrive with everything in order. Christ invites tired hearts to find rest in Him.",
+  "source": {
+    "reference": "Matthew 11:28-30",
+    "url": "https://www.biblegateway.com/passage/?search=Matthew%2011%3A28-30&version=NRSVCE"
+  }
+}

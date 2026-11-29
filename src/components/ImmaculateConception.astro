@@ -1,0 +1,19 @@
+---
+import AdventWreath from './AdventWreath.astro';
+// The artwork is an independent, editable SVG at public/art/immaculate-conception.svg.
+// The mini wreath is exactly the same component as the usual Advent homepage.
+---
+<div class="art art-feast" role="group" aria-label="Immaculate Conception artwork with a second-week Advent wreath indicator">
+  <img
+    class="immaculate-figure"
+    src={`${import.meta.env.BASE_URL}art/immaculate-conception.svg`}
+    alt="Minimal line drawing of Mary in a pale blue mantle and ivory dress, with open hands, a gold halo, rays and a crescent moon"
+    width="350"
+    height="485"
+    decoding="async"
+  />
+  <div class="feast-week-mark" aria-label="Second week of Advent, two candles lit">
+    <AdventWreath week={2} compact />
+    <span>Advent II</span>
+  </div>
+</div>

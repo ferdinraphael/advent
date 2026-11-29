@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "season": "advent",
+  "seasonLabel": "Second Week of Advent",
+  "observance": "Monday · Advent Week 2",
+  "theme": "Begin again",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 2,
+    "caption": "Two lights · a new beginning"
+  },
+  "thought": "No heart is beyond a new beginning. We can turn toward God, one honest step at a time.",
+  "source": {
+    "reference": "Mark 1:4",
+    "url": "https://www.biblegateway.com/passage/?search=Mark%201%3A4&version=NRSVCE"
+  }
+}

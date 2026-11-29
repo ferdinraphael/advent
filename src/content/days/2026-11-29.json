@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-29",
+  "season": "advent",
+  "seasonLabel": "First Sunday of Advent",
+  "observance": "First Sunday of Advent",
+  "theme": "A quiet beginning",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 1,
+    "caption": "One light · a season of hope"
+  },
+  "thought": "The Lord is coming. Let us keep our hearts awake to Him.",
+  "source": {
+    "reference": "Mark 13:33–37",
+    "url": "https://www.biblegateway.com/passage/?search=Mark%2013%3A33-37&version=NRSVCE"
+  },
+  "visualColor": "violet"
+}

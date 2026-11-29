@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "season": "advent",
+  "seasonLabel": "Second Week of Advent",
+  "observance": "Friday · Advent Week 2",
+  "theme": "Faithful through the waiting",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 2,
+    "caption": "Two lights · a faithful promise"
+  },
+  "thought": "God’s promises are not forgotten because the answer takes time. He walks with us as we wait.",
+  "source": {
+    "reference": "Isaiah 48:17-19",
+    "url": "https://www.biblegateway.com/passage/?search=Isaiah%2048%3A17-19&version=NRSVCE"
+  }
+}

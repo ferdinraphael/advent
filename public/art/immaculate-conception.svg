@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 350 485" role="img" aria-labelledby="title desc">
+  <title id="title">Immaculate Conception of the Blessed Virgin Mary</title>
+  <desc id="desc">Minimal line drawing of Mary with a pale blue mantle, ivory dress, open hands, golden rays, halo, and crescent moon.</desc>
+  <defs>
+    <linearGradient id="mantle" x1="0" y1="0" x2="1" y2=".15">
+      <stop stop-color="#79929f"/>
+      <stop offset=".6" stop-color="#9bb0bc"/>
+      <stop offset="1" stop-color="#728d9c"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2=".1">
+      <stop stop-color="#e5d8cd"/>
+      <stop offset=".4" stop-color="#fff7ed"/>
+      <stop offset="1" stop-color="#e7d7c8"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f2d69a"/>
+      <stop offset="1" stop-color="#d1ab62"/>
+    </linearGradient>
+  </defs>
+
+  <!-- A few recognisable symbols: no star field, textures or ambient glow. -->
+  <path d="M165 155 A55 55 0 1 1 264 155" fill="none" stroke="#e6bd6d" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Veil, face and crown follow the outline proportions of the approved reference. -->
+  <path d="M199 111 C185 121 183 141 178 160 C174 168 177 172 170 181
+    M231 111 C246 123 245 145 255 165 C262 174 260 181 270 192"
+    stroke="#cbb7a6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M198 110 C181 118 185 146 194 154 L185 172
+    M231 111 C241 130 237 148 233 154 L240 171"
+    fill="none" stroke="#e3d3c2" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M193 118 C192 138 200 149 212 150 C227 148 233 135 232 119
+    C231 103 219 100 211 100 C200 101 193 108 193 118Z"
+    fill="#f3e0d1" stroke="#b79d8b" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M196 113 Q210 113 213 101 Q220 112 230 115" stroke="#b79d8b" stroke-width="1.9" fill="none"/>
+  <path d="M191 104 L189 96 L200 99 L211 91 L220 99 L231 96 L230 104
+    Q210 107 191 104Z" fill="#e9bf74" stroke="#d2a65e" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Ivory dress is one gently shaded field, not a fully modelled garment. -->
+  <path d="M196 151 Q209 168 232 151 L245 309 C250 369 251 429 268 460
+    Q254 470 244 466 Q233 461 224 468 Q212 478 198 468 Q190 462 177 466
+    Q171 462 168 457 C183 421 188 353 189 289Z"
+    fill="url(#dress)" stroke="#b9a18f" stroke-width="2.1" stroke-linejoin="round"/>
+
+  <!-- Blue mantle is just two broad, muted areas with open outlines. -->
+  <path d="M191 155 C177 156 168 174 158 195 C149 211 132 232 127 241
+    C124 248 134 252 141 251 C130 273 132 287 145 301
+    C132 313 136 328 146 339 C137 348 142 360 154 372
+    C148 392 160 402 171 412 C174 423 180 434 187 439
+    L189 308 Q189 271 187 231 L196 156Z"
+    fill="url(#mantle)" opacity=".83"/>
+  <path d="M234 155 C247 158 258 173 267 195 C276 215 293 234 299 242
+    C302 249 293 253 285 252 C297 275 298 289 285 300
+    C297 312 295 328 284 340 C296 353 291 365 280 375
+    C285 392 272 403 261 416 Q259 430 245 442
+    L244 306 Q244 260 242 232 L231 156Z"
+    fill="url(#mantle)" opacity=".83"/>
+  <path d="M191 153 C173 160 166 176 156 201 Q142 221 130 237
+    M124 255 Q133 266 139 285 Q143 295 136 300 Q130 312 145 321
+    Q133 340 145 349 Q137 365 153 377 Q150 392 164 406 Q175 418 182 437"
+    stroke="#b6a59b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M234 153 C252 160 261 176 271 201 Q284 221 296 237
+    M302 255 Q293 268 288 286 Q283 296 291 301 Q302 315 287 323
+    Q300 342 287 353 Q297 365 281 380 Q280 396 265 409 Q255 423 247 439"
+    stroke="#b6a59b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M196 153 Q192 201 191 259 C191 292 186 326 177 328
+    Q166 333 156 312 C148 294 151 276 145 264
+    M230 153 Q236 205 237 257 C237 291 241 326 253 329
+    Q265 333 273 314 Q280 294 281 267"
+    fill="none" stroke="#ad958a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- The sleeves end in relaxed open hands, as in the supplied line drawing. -->
+  <path d="M130 239 Q120 236 116 247 Q113 255 119 259 L129 257
+    M297 239 Q306 237 311 246 Q315 255 306 260 L296 258"
+    fill="none" stroke="#bba496" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#f0dac6" stroke="#b89e8f" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M123 250 Q116 249 113 255 L106 260 Q102 263 107 265
+      L120 260 L108 271 Q104 274 109 276 L124 263
+      L113 277 Q110 281 114 282 L127 269
+      L120 280 Q120 284 124 283 L134 270
+      Q141 263 135 254Z"/>
+    <path d="M303 251 Q310 249 314 255 L321 260 Q325 263 320 265
+      L307 260 L319 271 Q323 274 318 276 L303 263
+      L314 277 Q317 281 313 282 L300 269
+      L307 280 Q307 284 303 283 L293 270
+      Q286 263 292 254Z"/>
+  </g>
+
+  <!-- Only a handful of folds, following the same economy of lines as the Advent candles. -->
+  <g stroke="#d4bdad" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".72">
+    <path d="M198 162 Q211 167 229 161"/>
+    <path d="M198 229 Q217 235 235 229"/>
+    <path d="M199 236 Q214 240 236 235"/>
+    <path d="M196 291 Q198 396 187 447"/>
+    <path d="M233 291 Q231 405 246 450"/>
+  </g>
+  <!-- Short golden rays intentionally stop well short of the page edges. -->
+  <g fill="none" stroke="#e4ba6b" stroke-width="2.2" stroke-linecap="round" opacity=".92">
+    <path d="M113 281 L86 318 M120 285 L95 339 M131 288 L115 353 M141 289 L136 329"/>
+    <path d="M314 281 L342 318 M305 285 L331 339 M295 288 L313 353 M286 289 L291 329"/>
+  </g>
+  <!-- A simple Marian crescent, lightly filled; no detailed serpent anatomy. -->
+  <path d="M157 446 C167 486 203 496 213 497 C248 496 272 478 279 447
+    C272 468 247 482 215 482 C183 481 164 466 157 446Z"
+    fill="url(#moon)" opacity=".91"/>
+  <path d="M173 461 C186 472 192 463 200 460 Q211 457 219 465
+    Q227 472 237 461 Q250 457 258 464" fill="none" stroke="#b39a89" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M214 479 Q222 483 224 489 L229 496" fill="none" stroke="#b39a89" stroke-width="1.5" opacity=".7"/>
+</svg>

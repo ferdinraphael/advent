@@ -1,0 +1,50 @@
+---
+import { dateHref, dateLabel, isDateAvailable, previewMonths, RELEASE_DATE } from '../data/date-navigation';
+
+interface Props { selectedDate: string; availableDates: string[]; }
+const { selectedDate, availableDates } = Astro.props;
+const basePath = import.meta.env.BASE_URL;
+const chosenMonth = selectedDate.slice(0, 7);
+---
+<div class="calendar-scrim" id="calendar-scrim" aria-hidden="true"></div>
+<section class="calendar-dialog" id="calendar-dialog" role="dialog" aria-modal="true" aria-labelledby="calendar-title" aria-hidden="true" inert>
+  <div class="calendar-head">
+    <div>
+      <p class="calendar-eyebrow">Advent 2026</p>
+      <h2 id="calendar-title">Choose a day</h2>
+    </div>
+    <button type="button" class="close-button" id="calendar-close" aria-label="Close date picker">×</button>
+  </div>
+  <p class="calendar-description">Choose today or an earlier Advent day.</p>
+  <div class="calendar-month-switcher" aria-label="Select calendar month">
+    <button class="calendar-month-arrow" type="button" id="calendar-prev" aria-label="Previous month" disabled>‹</button>
+    <span class="calendar-month-name" id="calendar-month-name" aria-live="polite">{previewMonths.find(m => m.id === chosenMonth)?.title}</span>
+    <button class="calendar-month-arrow" type="button" id="calendar-next" aria-label="Next month">›</button>
+  </div>
+  {previewMonths.map((month, monthIndex) => (
+    <div class="calendar-panel" data-calendar-month={month.id} data-calendar-index={monthIndex} hidden={month.id !== chosenMonth}>
+      <div class="calendar-grid" aria-label={month.title}>
+        {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(day => <span class="calendar-weekday" aria-hidden="true">{day}</span>)}
+        {Array.from({length: month.leadingEmptyCells}, () => <span class="calendar-empty" aria-hidden="true"></span>)}
+        {month.days.map(date => {
+          const available = isDateAvailable(date, availableDates, RELEASE_DATE);
+          const selected = selectedDate === date;
+          const dayNum = Number(date.slice(-2));
+          return available ? (
+            <a class:list={['calendar-day','available',{selected}]} href={dateHref(date, basePath)}
+              aria-label={`${dateLabel(date)}, available${selected ? ', selected' : ''}`}
+              aria-current={selected ? 'date' : undefined}>{dayNum}</a>
+          ) : (
+            <span class="calendar-day unavailable" aria-label={`${dateLabel(date)}, unavailable`} title="Not available yet" aria-disabled="true">{dayNum}</span>
+          );
+        })}
+      </div>
+    </div>
+  ))}
+  <div class="calendar-legend">
+    <span><i class="legend-dot" aria-hidden="true"></i>Available day</span>
+    <span class="legend-muted">Future days unavailable</span>
+  </div>
+  <p class="calendar-footer">You can revisit past days. New days appear as Advent unfolds.</p>
+</section>
+<script>import '../scripts/date-picker';</script>

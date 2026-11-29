@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import AdventPage from '../components/AdventPage.astro';
+import { FIRST_ADVENT_DAY, RELEASE_DATE, isDateAvailable } from '../data/date-navigation';
+const entries = (await getCollection('days')).sort((a, b) => a.data.date.localeCompare(b.data.date));
+const availableDates = entries.map(entry => entry.data.date).filter(date => isDateAvailable(date, entries.map(entry => entry.data.date)));
+const today = availableDates.at(-1) ?? FIRST_ADVENT_DAY;
+const day = entries.find(entry => entry.data.date === today);
+if (!day) throw new Error(`Missing homepage content for ${today} (release ${RELEASE_DATE})`);
+---
+<AdventPage day={day.data} availableDates={availableDates} />

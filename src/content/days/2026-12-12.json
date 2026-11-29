@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "season": "advent",
+  "seasonLabel": "Second Week of Advent",
+  "observance": "Saturday · Advent Week 2",
+  "theme": "Joy draws near",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 2,
+    "caption": "Two lights · joy is near"
+  },
+  "thought": "Even before the celebration begins, love makes room for the joy we are preparing to welcome.",
+  "source": {
+    "reference": "Zephaniah 3:14-17",
+    "url": "https://www.biblegateway.com/passage/?search=Zephaniah%203%3A14-17&version=NRSVCE"
+  }
+}

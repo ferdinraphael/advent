@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-08",
+  "season": "advent",
+  "seasonLabel": "Solemnity of the Immaculate Conception",
+  "observance": "Immaculate Conception of the Blessed Virgin Mary",
+  "theme": "Full of grace",
+  "visualColor": "white",
+  "art": {
+    "kind": "special-day",
+    "key": "immaculate-conception",
+    "caption": "Mary · prepared by grace"
+  },
+  "thought": "From the first moment of her life, God prepared Mary by a singular grace for her yes to Him.",
+  "source": {
+    "reference": "Luke 1:26-38",
+    "url": "https://www.biblegateway.com/passage/?search=Luke%201%3A26-38&version=NRSVCE"
+  }
+}

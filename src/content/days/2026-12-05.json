@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05",
+  "season": "advent",
+  "seasonLabel": "First Week of Advent",
+  "observance": "Saturday · Advent Week 1",
+  "theme": "Make ready the path",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 1,
+    "caption": "One light · a way is opening"
+  },
+  "thought": "Hope is more than waiting. It asks us to clear a little room for the Lord.",
+  "source": {
+    "reference": "Isaiah 40:3-5",
+    "url": "https://www.biblegateway.com/passage/?search=Isaiah%2040%3A3-5&version=NRSVCE"
+  }
+}

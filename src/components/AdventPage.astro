@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import HomeView from './HomeView.astro';
+import SiteDrawer from './SiteDrawer.astro';
+import DatePicker from './DatePicker.astro';
+interface Props {
+  day: CollectionEntry<'days'>['data'];
+  availableDates: string[];
+}
+const { day, availableDates } = Astro.props;
+---
+<BaseLayout title={`Advent — ${day.observance}`} description="A quiet Catholic Advent companion, one day at a time.">
+  <div class="app" id="app" data-visual-color={day.visualColor}>
+    <SiteHeader date={day.date} season={day.season} />
+    <HomeView day={day} />
+    <SiteDrawer date={day.date} />
+    <DatePicker selectedDate={day.date} availableDates={availableDates} />
+  </div>
+  <script>
+    import '../scripts/navigation';
+  </script>
+</BaseLayout>

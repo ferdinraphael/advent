@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-02",
+  "season": "advent",
+  "seasonLabel": "First Week of Advent",
+  "observance": "Wednesday · Advent Week 1",
+  "theme": "A hope for all",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 1,
+    "caption": "One light · hope for every nation"
+  },
+  "thought": "God’s promise is not for a few alone. His peace invites the whole world closer.",
+  "source": {
+    "reference": "Isaiah 2:2-4",
+    "url": "https://www.biblegateway.com/passage/?search=Isaiah%202%3A2-4&version=NRSVCE"
+  }
+}

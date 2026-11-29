@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-06",
+  "season": "advent",
+  "seasonLabel": "Second Sunday of Advent",
+  "observance": "Second Sunday of Advent",
+  "theme": "Prepare the way",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 2,
+    "caption": "Two lights · preparing the way"
+  },
+  "thought": "The promised light is drawing nearer. Today, we begin making straight the paths of our hearts.",
+  "source": {
+    "reference": "Mark 1:1-8",
+    "url": "https://www.biblegateway.com/passage/?search=Mark%201%3A1-8&version=NRSVCE"
+  }
+}

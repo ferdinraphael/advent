@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import AdventWreath from './AdventWreath.astro';
+import ImmaculateConception from './ImmaculateConception.astro';
+
+interface Props { day: CollectionEntry<'days'>['data']; }
+const { day } = Astro.props;
+---
+<main class="home" id="home">
+  <div class="hero">
+    <p class="season">{day.seasonLabel}</p>
+    <h1 class="theme">{day.theme}</h1>
+    {day.art.kind === 'advent-wreath' ? (
+      <AdventWreath week={day.art.week as 1 | 2 | 3 | 4} />
+    ) : (
+      day.art.key === 'immaculate-conception' ? <ImmaculateConception /> : (
+        <div class="art" role="img" aria-label="Artwork for this celebration has not been created yet">
+          <span class="placeholder-symbol" aria-hidden="true">✧</span>
+        </div>
+      )
+    )}
+    <p class="art-caption">{day.art.caption}</p>
+  </div>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="thought-label">A thought for today</p>
+  <blockquote>“{day.thought}”</blockquote>
+  <p class="source">
+    Inspired by <a class="reading-link" href={day.source.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${day.source.reference} on an external Bible website (opens in a new tab)`}>
+      {day.source.reference}
+      <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 6 10M12 12H3V4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </p>
+</main>

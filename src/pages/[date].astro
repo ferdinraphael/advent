@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import AdventPage from '../components/AdventPage.astro';
+import { isDateAvailable } from '../data/date-navigation';
+
+export const getStaticPaths = (async () => {
+  const entries = await getCollection('days');
+  const availableDates = entries.map(entry => entry.data.date)
+    .filter(date => isDateAvailable(date, entries.map(entry => entry.data.date)));
+  return entries
+    .filter(entry => isDateAvailable(entry.data.date, availableDates))
+    .map(entry => ({
+      params: { date: entry.data.date },
+      props: { day: entry.data, availableDates },
+    }));
+}) satisfies GetStaticPaths;
+const { day, availableDates } = Astro.props;
+---
+<AdventPage day={day} availableDates={availableDates} />
