@@ -42,7 +42,7 @@ jobs:
       - name: Build static pages for released dates
         run: npm run build
         env:
-          PUBLIC_BASE: /advent-companion/
+          PUBLIC_BASE: /${{ github.event.repository.name }}/
           PUBLIC_SITE: https://ferdinraphael.github.io
           TZ: Asia/Kolkata
       - uses: actions/configure-pages@v5
