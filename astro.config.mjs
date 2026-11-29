@@ -1,7 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// Project Pages uses /advent-companion/. Set PUBLIC_BASE=/ for a custom domain.
-const base = process.env.PUBLIC_BASE ?? '/advent-companion/';
+// Use root paths in local development. GitHub Actions sets PUBLIC_BASE to
+// the current repository name for GitHub Pages project-site deployments.
+const base = process.env.PUBLIC_BASE ?? '/';
+
 export default defineConfig({
   output: 'static',
   site: process.env.PUBLIC_SITE || 'https://ferdinraphael.github.io',
