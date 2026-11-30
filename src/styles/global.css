@@ -51,12 +51,12 @@
     .menu-icon span:last-child { width: 65%; }
     .brand { position: absolute; top: calc(31px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); font-size: 12px; letter-spacing: .28em; font-weight: 650; color: #d9cae8; white-space: nowrap; }
     .date-button { background: transparent; color: var(--soft); border: 1px solid transparent; cursor: pointer; border-radius: 10px; padding: 11px 7px; margin-right: -7px; font-size: 11px; letter-spacing: .09em; white-space: nowrap; }
-    /* Date navigation stays compact, while making archive mode explicit. */
-    .date-area { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; }
-    .date-area .date-button { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; padding: 3px 7px; }
-    .date-status { font-size: 9px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; color: #edc783; }
-    .return-today { color: #edc783; font-size: 10px; text-decoration: none; padding: 2px 7px 7px; margin-right: -7px; }
-    .return-today:hover { text-decoration: underline; }
+    /* The date opens the calendar. The line below either identifies Today or returns to it. */
+    .date-area { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 0; }
+    .date-area .date-button { display: flex; align-items: flex-end; padding: 3px 7px 0; }
+    .date-status { padding: 0 7px; margin-right: -7px; font-size: 9px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; color: #edc783; }
+    .date-return { font-size: 10px; letter-spacing: .025em; text-transform: none; text-decoration: underline; text-decoration-color: rgba(237,199,131,.45); text-underline-offset: 3px; }
+    .date-return:hover { text-decoration-color: #edc783; }
     main.home {
       width: 100%; height: 100%;
       display: flex; flex-direction: column; align-items: center; justify-content: center;

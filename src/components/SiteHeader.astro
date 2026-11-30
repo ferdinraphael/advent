@@ -13,8 +13,11 @@ const formatted = dateLabel(date);
   <div class="date-area">
     <button class="date-button" type="button" id="open-calendar" aria-label={`Change date, currently ${formatted}`} aria-expanded="false" aria-controls="calendar-dialog">
       <span>{formatted}</span>
-      <span class="date-status" id="date-status">{isLive ? 'Today' : 'Archive view'}</span>
     </button>
-    {!isLive && <a class="return-today" href={homeUrl}>↶ Back to today</a>}
+    {isLive ? (
+      <span class="date-status" id="date-status">Today</span>
+    ) : (
+      <a class="date-status date-return" href={homeUrl}>Back to today</a>
+    )}
   </div>
 </header>
