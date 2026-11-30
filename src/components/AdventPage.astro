@@ -8,17 +8,19 @@ import DatePicker from './DatePicker.astro';
 interface Props {
   day: CollectionEntry<'days'>['data'];
   availableDates: string[];
+  isLive: boolean;
 }
-const { day, availableDates } = Astro.props;
+const { day, availableDates, isLive } = Astro.props;
 ---
 <BaseLayout title={`Advent — ${day.observance}`} description="A quiet Catholic Advent companion, one day at a time.">
-  <div class="app" id="app" data-visual-color={day.visualColor}>
-    <SiteHeader date={day.date} season={day.season} />
+  <div class="app" id="app" data-visual-color={day.visualColor} data-live-home={isLive ? "true" : "false"} data-content-date={day.date} data-home-url={import.meta.env.BASE_URL}>
+    <SiteHeader date={day.date} season={day.season} isLive={isLive} />
     <HomeView day={day} />
     <SiteDrawer date={day.date} />
     <DatePicker selectedDate={day.date} availableDates={availableDates} />
   </div>
   <script>
     import '../scripts/navigation';
+    import '../scripts/live-today';
   </script>
 </BaseLayout>

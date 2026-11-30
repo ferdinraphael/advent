@@ -5,6 +5,9 @@ interface Props { selectedDate: string; availableDates: string[]; }
 const { selectedDate, availableDates } = Astro.props;
 const basePath = import.meta.env.BASE_URL;
 const chosenMonth = selectedDate.slice(0, 7);
+// The most recently published date goes to /, which advances daily; archive dates remain fixed.
+const latestAvailableDate = availableDates.at(-1);
+const liveHomeUrl = basePath.endsWith('/') ? basePath : `${basePath}/`;
 ---
 <div class="calendar-scrim" id="calendar-scrim" aria-hidden="true"></div>
 <section class="calendar-dialog" id="calendar-dialog" role="dialog" aria-modal="true" aria-labelledby="calendar-title" aria-hidden="true" inert>
@@ -15,7 +18,7 @@ const chosenMonth = selectedDate.slice(0, 7);
     </div>
     <button type="button" class="close-button" id="calendar-close" aria-label="Close date picker">×</button>
   </div>
-  <p class="calendar-description">Choose today or an earlier Advent day.</p>
+  <p class="calendar-description">Choose a published day. The latest date returns to the live homepage.</p>
   <div class="calendar-month-switcher" aria-label="Select calendar month">
     <button class="calendar-month-arrow" type="button" id="calendar-prev" aria-label="Previous month" disabled>‹</button>
     <span class="calendar-month-name" id="calendar-month-name" aria-live="polite">{previewMonths.find(m => m.id === chosenMonth)?.title}</span>
@@ -31,8 +34,8 @@ const chosenMonth = selectedDate.slice(0, 7);
           const selected = selectedDate === date;
           const dayNum = Number(date.slice(-2));
           return available ? (
-            <a class:list={['calendar-day','available',{selected}]} href={dateHref(date, basePath)}
-              aria-label={`${dateLabel(date)}, available${selected ? ', selected' : ''}`}
+            <a class:list={['calendar-day','available',{selected}]} href={date === latestAvailableDate ? liveHomeUrl : dateHref(date, basePath)}
+              aria-label={`${dateLabel(date)}, available${date === latestAvailableDate ? ', opens live homepage' : ''}${selected ? ', selected' : ''}`}
               aria-current={selected ? 'date' : undefined}>{dayNum}</a>
           ) : (
             <span class="calendar-day unavailable" aria-label={`${dateLabel(date)}, unavailable`} title="Not available yet" aria-disabled="true">{dayNum}</span>

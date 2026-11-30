@@ -17,4 +17,4 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 const { day, availableDates } = Astro.props;
 ---
-<AdventPage day={day} availableDates={availableDates} />
+<AdventPage day={day} availableDates={availableDates} isLive={false} />

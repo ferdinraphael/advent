@@ -1,7 +1,8 @@
 ---
 import { dateLabel } from '../data/date-navigation';
-interface Props { date: string; season: string; }
-const { date, season } = Astro.props;
+interface Props { date: string; season: string; isLive: boolean; }
+const { date, season, isLive } = Astro.props;
+const homeUrl = import.meta.env.BASE_URL;
 const formatted = dateLabel(date);
 ---
 <header class="topbar">
@@ -9,5 +10,11 @@ const formatted = dateLabel(date);
     <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
   </button>
   <div class="brand">{season.toUpperCase()}</div>
-  <button class="date-button" type="button" id="open-calendar" aria-label={`Change date, currently ${formatted}`} aria-expanded="false" aria-controls="calendar-dialog">{formatted}</button>
+  <div class="date-area">
+    <button class="date-button" type="button" id="open-calendar" aria-label={`Change date, currently ${formatted}`} aria-expanded="false" aria-controls="calendar-dialog">
+      <span>{formatted}</span>
+      <span class="date-status" id="date-status">{isLive ? 'Today' : 'Past day'}</span>
+    </button>
+    {!isLive && <a class="return-today" href={homeUrl}>↶ Back to today</a>}
+  </div>
 </header>

@@ -8,4 +8,4 @@ const today = availableDates.at(-1) ?? FIRST_ADVENT_DAY;
 const day = entries.find(entry => entry.data.date === today);
 if (!day) throw new Error(`Missing homepage content for ${today} (release ${RELEASE_DATE})`);
 ---
-<AdventPage day={day.data} availableDates={availableDates} />
+<AdventPage day={day.data} availableDates={availableDates} isLive={true} />
