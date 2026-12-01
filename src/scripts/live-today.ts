@@ -1,45 +1,147 @@
-// Keep the canonical homepage fresh if a browser tab stays open overnight.
-// Archive pages intentionally never advance: only / follows the current published day.
-import { indiaDate } from '../data/date-navigation';
+// The homepage follows the current date in India even when GitHub Actions
+// delays the static deployment. Archive URLs remain fixed, not automatic.
+// All JSON lives in the site's public GitHub repository; NEVER fetch a future date.
+import { dateLabel, indiaDate, FIRST_ADVENT_DAY, LAST_PREPARED_DAY, dateHref } from '../data/date-navigation';
+
+type DayData = {
+  date: string;
+  season: 'advent' | 'christmas';
+  seasonLabel: string;
+  observance: string;
+  thought: string;
+  visualColor: string;
+  art: {kind: 'advent-wreath'; week: number} | {kind: 'special-day'; key: string};
+};
 
 const app = document.querySelector<HTMLElement>('#app');
 if (app?.dataset.liveHome === 'true') {
-  const contentDate = app.dataset.contentDate;
-  const homeUrl = app.dataset.homeUrl;
+  const buildDate = app.dataset.contentDate ?? '';
+  const homeUrl = app.dataset.homeUrl ?? '/';
   const status = document.querySelector<HTMLElement>('#date-status');
+  let shownDate = buildDate;
   let checking = false;
 
-  const checkForNewDay = async () => {
-    if (!contentDate || !homeUrl || document.hidden || checking) return;
+  function showDay(day: DayData) {
+    const season = document.querySelector<HTMLElement>('#day-season');
+    const quote = document.querySelector<HTMLElement>('#day-quote');
+    const label = document.querySelector<HTMLElement>('#display-date');
+    const calendarButton = document.querySelector<HTMLButtonElement>('#open-calendar');
+    const readingsLink = document.querySelector<HTMLAnchorElement>('#daily-mass-readings');
+    const art = document.querySelector<HTMLElement>('#daily-art');
+
+    if (!season || !quote || !label || !calendarButton || !art) return false;
+    const templateId = day.art.kind === 'special-day' && day.art.key === 'immaculate-conception'
+      ? 'immaculate-art-template' : 'wreath-art-template';
+    const template = document.getElementById(templateId) as HTMLTemplateElement | null;
+    if (!template) return false;
+
+    const fragment = template.content.cloneNode(true) as DocumentFragment;
+    if (day.art.kind === 'advent-wreath') {
+      if (!Number.isInteger(day.art.week) || day.art.week < 1 || day.art.week > 4) return false;
+      for (const flame of fragment.querySelectorAll<SVGGElement>('[data-flame-index]')) {
+        flame.style.display = Number(flame.dataset.flameIndex) <= day.art.week ? '' : 'none';
+      }
+      const wreath = fragment.querySelector<HTMLElement>('[data-wreath-week]');
+      if (wreath) {
+        wreath.dataset.wreathWeek = String(day.art.week);
+        wreath.setAttribute('aria-label', `Minimalist line drawing of an Advent wreath with four candles; ${day.art.week} ${day.art.week === 1 ? 'candle is' : 'candles are'} lit.`);
+      }
+    }
+
+    art.replaceChildren(fragment);
+    app!.dataset.contentDate = day.date;
+    app!.dataset.visualColor = day.visualColor;
+    season.textContent = day.seasonLabel;
+    quote.textContent = `“${day.thought}”`;
+    label.textContent = dateLabel(day.date);
+    calendarButton.setAttribute('aria-label', `Change date, currently ${dateLabel(day.date)}`);
+    const [year, month, dayNumber] = day.date.split('-');
+    if (readingsLink) {
+      readingsLink.href = `https://bible.usccb.org/bible/readings/${month}${dayNumber}${year.slice(-2)}.cfm`;
+      readingsLink.setAttribute('aria-label', `Daily Mass readings for ${day.date} on USCCB (opens in a new tab)`);
+    }
+    document.title = `Advent — ${day.observance}`;
+
+    // The previous published day now has a dated archive URL.
+    // Today's unreleased static URL stays unlinked: / is always the canonical today.
+    const previous = document.querySelector<HTMLElement>(`[data-date="${shownDate}"]`);
+    if (previous) {
+      previous.classList.remove('selected');
+      previous.removeAttribute('aria-current');
+      if (previous instanceof HTMLAnchorElement && shownDate < day.date) {
+        previous.href = dateHref(shownDate, homeUrl);
+        previous.setAttribute('aria-label', `${dateLabel(shownDate)}, available`);
+      }
+    }
+    const current = document.querySelector<HTMLElement>(`[data-date="${day.date}"]`);
+    if (current) {
+      const link = current instanceof HTMLAnchorElement
+        ? current : document.createElement('a');
+      if (link !== current) current.replaceWith(link);
+      link.className = 'calendar-day available selected';
+      link.dataset.date = day.date;
+      link.textContent = String(Number(dayNumber));
+      link.href = homeUrl;
+      link.setAttribute('aria-label', `${dateLabel(day.date)}, available, selected, opens live homepage`);
+      link.setAttribute('aria-current', 'date');
+      link.removeAttribute('aria-disabled');
+      link.removeAttribute('title');
+      document.dispatchEvent(new CustomEvent('advent:show-month', {detail: day.date.slice(0, 7)}));
+    }
+    if (status) status.textContent = 'Today';
+    shownDate = day.date;
+    return true;
+  }
+
+  async function checkForNewDay() {
+    if (document.hidden || checking) return;
     const today = indiaDate();
-    if (today <= contentDate) return;
-
-    // The scheduled Pages build can run after midnight. Don't call yesterday "today".
-    if (status) status.textContent = 'Latest available';
-
+    if (today <= shownDate || today < FIRST_ADVENT_DAY || today > LAST_PREPARED_DAY) return;
     checking = true;
     try {
-      const response = await fetch(homeUrl, { cache: 'no-store' });
-      if (!response.ok) return;
-      const html = await response.text();
-      const latestDate = new DOMParser().parseFromString(html, 'text/html')
-        .querySelector<HTMLElement>('#app')?.dataset.contentDate;
-      if (latestDate && latestDate > contentDate && latestDate <= today) {
-        window.location.reload();
+      // We only read today's already-authored content, never a future date.
+      const url = `https://raw.githubusercontent.com/ferdinraphael/advent/main/src/content/days/${today}.json`;
+      const response = await fetch(url, {cache: 'no-store'});
+      if (!response.ok) throw new Error('Daily content unavailable');
+      const day = await response.json() as DayData;
+      if (day.date !== today || typeof day.thought !== 'string' || !day.thought ||
+          typeof day.seasonLabel !== 'string' || !day.art ||
+          !['advent-wreath', 'special-day'].includes(day.art.kind)) {
+        throw new Error('Invalid daily content');
       }
+      showDay(day);
     } catch {
-      // Remain usable offline or during a delayed deployment; retry later.
+      if (status) status.textContent = 'Latest available';
+      // Continue showing a truthful date and try again when the page gains focus.
     } finally {
       checking = false;
     }
-  };
+  }
 
-  window.addEventListener('pageshow', checkForNewDay);
+  // After the scheduled static build catches up, switch back to its canonical markup.
+  async function checkDeployment() {
+    if (document.hidden || !buildDate || shownDate <= buildDate) return;
+    try {
+      const response = await fetch(homeUrl, {cache: 'no-store'});
+      if (!response.ok) return;
+      const html = await response.text();
+      const publishedDate = new DOMParser().parseFromString(html, 'text/html')
+        .querySelector<HTMLElement>('#app')?.dataset.contentDate;
+      if (publishedDate && publishedDate >= shownDate) window.location.reload();
+    } catch {
+      // Network outages do not interrupt the already visible reading.
+    }
+  }
+
+  const refresh = () => {
+    void checkForNewDay().then(checkDeployment);
+  };
+  window.addEventListener('pageshow', refresh);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) void checkForNewDay();
+    if (!document.hidden) refresh();
   });
-  window.addEventListener('focus', checkForNewDay);
-  window.setInterval(checkForNewDay, 2 * 60 * 1000);
-  void checkForNewDay();
+  window.addEventListener('focus', refresh);
+  window.setInterval(refresh, 2 * 60 * 1000);
+  refresh();
 }
 export {};

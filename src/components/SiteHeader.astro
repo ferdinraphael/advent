@@ -12,7 +12,7 @@ const formatted = dateLabel(date);
   <div class="brand">{season.toUpperCase()}</div>
   <div class="date-area">
     <button class="date-button" type="button" id="open-calendar" aria-label={`Change date, currently ${formatted}`} aria-expanded="false" aria-controls="calendar-dialog">
-      <span>{formatted}</span>
+      <span id="display-date">{formatted}</span>
     </button>
     {isLive ? (
       <span class="date-status" id="date-status">Today</span>

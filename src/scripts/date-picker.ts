@@ -24,6 +24,12 @@ if (openButton && dialog && scrim && closeButton) {
     if (next) next.disabled = monthIndex === panels.length - 1;
   };
   selectMonth(monthIndex);
+  // The live homepage can advance even before a scheduled static build.
+  document.addEventListener('advent:show-month', (event: Event) => {
+    const month = (event as CustomEvent<string>).detail;
+    const newIndex = panels.findIndex(panel => panel.dataset.calendarMonth === month);
+    if (newIndex >= 0) selectMonth(newIndex);
+  });
   prev?.addEventListener('click', () => selectMonth(monthIndex - 1));
   next?.addEventListener('click', () => selectMonth(monthIndex + 1));
 

@@ -8,7 +8,8 @@ const { day } = Astro.props;
 ---
 <main class="home" id="home">
   <div class="hero">
-    <h1 class="season">{day.seasonLabel}</h1>
+    <h1 class="season" id="day-season">{day.seasonLabel}</h1>
+    <div id="daily-art" style="display: contents">
     {day.art.kind === 'advent-wreath' ? (
       <AdventWreath week={day.art.week as 1 | 2 | 3 | 4} />
     ) : (
@@ -18,8 +19,12 @@ const { day } = Astro.props;
         </div>
       )
     )}
+    </div>
   </div>
   <div class="rule" aria-hidden="true"></div>
   <p class="thought-label">A thought for today</p>
-  <blockquote>“{day.thought}”</blockquote>
+  <blockquote id="day-quote">“{day.thought}”</blockquote>
 </main>
+<!-- Artwork templates allow a late daily release to use the correct Advent week without a build. -->
+<template id="wreath-art-template"><AdventWreath week={1} /></template>
+<template id="immaculate-art-template"><ImmaculateConception /></template>

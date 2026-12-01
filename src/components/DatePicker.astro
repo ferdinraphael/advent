@@ -34,11 +34,11 @@ const liveHomeUrl = basePath.endsWith('/') ? basePath : `${basePath}/`;
           const selected = selectedDate === date;
           const dayNum = Number(date.slice(-2));
           return available ? (
-            <a class:list={['calendar-day','available',{selected}]} href={date === latestAvailableDate ? liveHomeUrl : dateHref(date, basePath)}
+            <a class:list={['calendar-day','available',{selected}]} data-date={date} href={date === latestAvailableDate ? liveHomeUrl : dateHref(date, basePath)}
               aria-label={`${dateLabel(date)}, available${date === latestAvailableDate ? ', opens live homepage' : ''}${selected ? ', selected' : ''}`}
               aria-current={selected ? 'date' : undefined}>{dayNum}</a>
           ) : (
-            <span class="calendar-day unavailable" aria-label={`${dateLabel(date)}, unavailable`} title="Not available yet" aria-disabled="true">{dayNum}</span>
+            <span class="calendar-day unavailable" data-date={date} aria-label={`${dateLabel(date)}, unavailable`} title="Not available yet" aria-disabled="true">{dayNum}</span>
           );
         })}
       </div>

@@ -5,7 +5,7 @@ interface Props {
 }
 const { week, compact = false } = Astro.props;
 ---
-<div class={compact ? "art-candle-mark" : "art"} role={compact ? undefined : "img"} aria-hidden={compact ? "true" : undefined} aria-label={compact ? undefined : `Minimalist line drawing of an Advent wreath with four candles; ${week} ${week === 1 ? "candle is" : "candles are"} lit.`}>
+<div data-wreath-week={week} class={compact ? "art-candle-mark" : "art"} role={compact ? undefined : "img"} aria-hidden={compact ? "true" : undefined} aria-label={compact ? undefined : `Minimalist line drawing of an Advent wreath with four candles; ${week} ${week === 1 ? "candle is" : "candles are"} lit.`}>
 <svg viewBox="0 0 400 325" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
               <radialGradient id="halo">
@@ -68,8 +68,8 @@ const { week, compact = false } = Astro.props;
               </g>
             </g>
             <!-- Future weeks light additional candles without requiring new assets. -->
-            {Array.from({ length: week }, (_, index) => (
-              <g transform={`translate(${index * 64}, 0)`}>
+            {Array.from({ length: 4 }, (_, index) => (
+              <g transform={`translate(${index * 64}, 0)`} data-flame-index={index + 1} style={index >= week ? 'display: none' : undefined}>
                 <ellipse cx="105" cy="97" rx="28" ry="35" fill="#edc783" opacity=".09"/>
                 <path d="M105 106 C91 97 94 85 103 73 C105 69 108 64 108 57 C116 73 126 88 116 101 Q113 106 105 106Z" fill="#f2c779"/>
                 <path d="M106 103 C100 96 104 87 109 80 C112 90 115 98 106 103Z" fill="#fff3cb"/>

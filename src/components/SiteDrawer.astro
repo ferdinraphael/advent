@@ -14,7 +14,7 @@ const massReadingsUrl = `https://bible.usccb.org/bible/readings/${month}${dayOfM
     <button class="close-button" id="close-menu" type="button" aria-label="Close menu">×</button>
   </div>
   <nav class="nav-scroll" id="nav-items" aria-label="Sections">
-    <a class="nav-item" href={massReadingsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Daily Mass readings for ${date} on USCCB (opens in a new tab)`}>
+    <a class="nav-item" id="daily-mass-readings" href={massReadingsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Daily Mass readings for ${date} on USCCB (opens in a new tab)`}>
       <span class="nav-symbol" aria-hidden="true">✝</span>
       <span>Daily Mass readings</span><span class="nav-arrow" aria-hidden="true">↗</span>
     </a>
