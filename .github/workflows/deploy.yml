@@ -4,8 +4,12 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # ~12:10 AM Indian time. GitHub may delay scheduled runs.
-    - cron: '40 18 * * *'
+    # Redundant IST publishing attempts. GitHub Actions cron is best-effort:
+    # scheduled events can be delayed or occasionally dropped.
+    - cron: '40 18 * * *' # 00:10 IST (next calendar day)
+    - cron: '13 20 * * *' # 01:43 IST (next calendar day)
+    - cron: '47 22 * * *' # 04:17 IST (next calendar day)
+    - cron: '13 2 * * *'  # 07:43 IST (same calendar day)
 
 permissions:
   contents: write
