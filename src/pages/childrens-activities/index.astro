@@ -9,8 +9,9 @@ const weekDefinitions = [
   { id: 'advent-2026-week-1', number: 1, theme: 'Hope', starts: '2026-11-29' },
   { id: 'advent-2026-week-2', number: 2, theme: 'Peace', starts: '2026-12-06' },
 ];
-const releasedWeeks = weekDefinitions.filter(week => week.starts <= RELEASE_DATE);
-const weeks = await Promise.all(releasedWeeks.map(async week => {
+// Both weeks are built into this public page so Week 2 can become visible on
+// December 6 IST even if a scheduled GitHub Pages rebuild is delayed.
+const weeks = await Promise.all(weekDefinitions.map(async week => {
   const entries = (await getCollection('childrensActivities', entry => entry.data.week === week.id))
     .sort((a, b) => a.data.order - b.data.order);
   if (!entries.length || (week.number === 1 && entries.length !== 4)) {
@@ -22,7 +23,7 @@ const weeks = await Promise.all(releasedWeeks.map(async week => {
   })));
   return { ...week, activities };
 }));
-const currentWeek = weeks.at(-1);
+const currentWeek = weeks.filter(week => week.starts <= RELEASE_DATE).at(-1);
 if (!currentWeek) throw new Error('No available Advent activities');
 const decorativeMarks = ['☾', '✧', '✦', '♡'];
 ---
@@ -72,18 +73,26 @@ const decorativeMarks = ['☾', '✧', '✦', '♡'];
     const base = import.meta.env.BASE_URL;
     if (back) back.href = base;
 
-    // An older selected day must continue showing that week's activities,
-    // even after a new week has been published.
-    if (from && isDateAvailable(from, previewMonths.flatMap(month => month.days), indiaDate())) {
-      if (back && from < indiaDate()) back.href = dateHref(from, base);
-      const weekNumber = from >= '2026-12-06' ? 2 : 1;
-      const sections = [...document.querySelectorAll<HTMLElement>('[data-activity-week]')];
-      if (sections.some(section => Number(section.dataset.activityWeek) === weekNumber)) {
-        sections.forEach(section => {
-          section.hidden = Number(section.dataset.activityWeek) !== weekNumber;
-        });
-        document.title = `Children’s Activities — Advent Week ${weekNumber}`;
-      }
+    // Follow the current week in India without relying on the next static build.
+    // An older selected day continues showing its original week's activities.
+    const today = indiaDate();
+    const selectedDate = from && isDateAvailable(from, previewMonths.flatMap(month => month.days), today)
+      ? from : today;
+    if (back && from && selectedDate === from && from < today) {
+      back.href = dateHref(from, base);
     }
+    const showWeek = () => {
+      const currentDate = from && selectedDate === from ? selectedDate : indiaDate();
+      const weekNumber = currentDate >= '2026-12-06' ? 2 : 1;
+      const sections = [...document.querySelectorAll<HTMLElement>('[data-activity-week]')];
+      sections.forEach(section => {
+        section.hidden = Number(section.dataset.activityWeek) !== weekNumber;
+      });
+      document.title = `Children’s Activities — Advent Week ${weekNumber}`;
+    };
+    showWeek();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) showWeek();
+    });
   </script>
 </BaseLayout>
