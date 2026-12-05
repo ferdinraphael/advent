@@ -1,22 +1,32 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RELEASE_DATE } from '../../data/date-navigation';
 
-const weekId = 'advent-2026-week-1';
-const weeklyEntries = (await getCollection('childrensActivities', entry => entry.data.week === weekId))
-  .sort((a, b) => a.data.order - b.data.order);
-
-if (weeklyEntries.length !== 4) {
-  throw new Error(`Expected exactly four Children's Activities for ${weekId}; found ${weeklyEntries.length}`);
-}
-
-const activities = await Promise.all(weeklyEntries.map(async entry => ({
-  entry,
-  Content: (await render(entry)).Content,
-})));
+// Only weeks that have started are included in the generated public page.
+// New Week 2 activities can be added gradually, without empty placeholders.
+const weekDefinitions = [
+  { id: 'advent-2026-week-1', number: 1, theme: 'Hope', starts: '2026-11-29' },
+  { id: 'advent-2026-week-2', number: 2, theme: 'Peace', starts: '2026-12-06' },
+];
+const releasedWeeks = weekDefinitions.filter(week => week.starts <= RELEASE_DATE);
+const weeks = await Promise.all(releasedWeeks.map(async week => {
+  const entries = (await getCollection('childrensActivities', entry => entry.data.week === week.id))
+    .sort((a, b) => a.data.order - b.data.order);
+  if (!entries.length || (week.number === 1 && entries.length !== 4)) {
+    throw new Error(`Missing activities for ${week.id}: found ${entries.length}`);
+  }
+  const activities = await Promise.all(entries.map(async entry => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })));
+  return { ...week, activities };
+}));
+const currentWeek = weeks.at(-1);
+if (!currentWeek) throw new Error('No available Advent activities');
 const decorativeMarks = ['☾', '✧', '✦', '♡'];
 ---
-<BaseLayout title="Children’s Activities — Advent Week 1" description="Four optional parent-guided Catholic Advent activities for children up to age five.">
+<BaseLayout title={`Children’s Activities — Advent Week ${currentWeek.number}`} description="Optional parent-guided Catholic Advent activities for children up to age five.">
   <div class="app activities-app">
     <header class="activities-topbar">
       <a class="activities-back" href={import.meta.env.BASE_URL} data-activity-return aria-label="Return to the Advent home page">
@@ -26,39 +36,54 @@ const decorativeMarks = ['☾', '✧', '✦', '♡'];
     </header>
 
     <main class="activities-main">
-      <div class="activities-hero">
-        <h1>Week 1: <em>Hope</em></h1>
-      </div>
+      {weeks.map((week, weekIndex) => (
+        <div class="activities-week" data-activity-week={week.number} hidden={weekIndex !== weeks.length - 1}>
+          <div class="activities-hero">
+            <h1>Week {week.number}: <em>{week.theme}</em></h1>
+          </div>
 
-      <section class="activities-list" aria-label="Week 1 children's activities">
-        {activities.map(({ entry, Content }, index) => (
-          <details class="activity-card" id={entry.id}>
-            <summary class="activity-card-summary">
-              <span class="activity-symbol" aria-hidden="true">{decorativeMarks[index]}</span>
-              <span class="activity-overview">
-                <span class="activity-number">ACTIVITY {String(entry.data.order).padStart(2, '0')}</span>
-                <span class="activity-title">{entry.data.title}</span>
-                <span class="activity-description">{entry.data.summary}</span>
-                {entry.data.recurring && <span class="activity-recurring">↻ {entry.data.recurring}</span>}
-              </span>
-              <span class="activity-expand" aria-hidden="true">+</span>
-            </summary>
-            <div class="activity-details">
-              <div class="activity-copy"><Content /></div>
-            </div>
-          </details>
-        ))}
-      </section>
+          <section class="activities-list" aria-label={`Week ${week.number} children's activities`}>
+            {week.activities.map(({ entry, Content }, index) => (
+              <details class="activity-card" id={entry.id}>
+                <summary class="activity-card-summary">
+                  <span class="activity-symbol" aria-hidden="true">{decorativeMarks[index]}</span>
+                  <span class="activity-overview">
+                    <span class="activity-number">ACTIVITY {String(entry.data.order).padStart(2, '0')}</span>
+                    <span class="activity-title">{entry.data.title}</span>
+                    <span class="activity-description">{entry.data.summary}</span>
+                    {entry.data.recurring && <span class="activity-recurring">↻ {entry.data.recurring}</span>}
+                  </span>
+                  <span class="activity-expand" aria-hidden="true">+</span>
+                </summary>
+                <div class="activity-details">
+                  <div class="activity-copy"><Content /></div>
+                </div>
+              </details>
+            ))}
+          </section>
+        </div>
+      ))}
     </main>
   </div>
   <script>
-    import { isDateAvailable, dateHref, previewMonths } from '../../data/date-navigation';
+    import { indiaDate, isDateAvailable, dateHref, previewMonths } from '../../data/date-navigation';
     const from = new URLSearchParams(window.location.search).get('from');
     const back = document.querySelector<HTMLAnchorElement>('[data-activity-return]');
     const base = import.meta.env.BASE_URL;
     if (back) back.href = base;
-    if (from && back && isDateAvailable(from, previewMonths.flatMap(month => month.days))) {
-      back.href = dateHref(from, base);
+
+    // An older selected day must continue showing that week's activities,
+    // even after a new week has been published.
+    if (from && isDateAvailable(from, previewMonths.flatMap(month => month.days), indiaDate())) {
+      if (back && from < indiaDate()) back.href = dateHref(from, base);
+      const weekNumber = from >= '2026-12-06' ? 2 : 1;
+      const sections = [...document.querySelectorAll<HTMLElement>('[data-activity-week]')];
+      if (sections.some(section => Number(section.dataset.activityWeek) === weekNumber)) {
+        sections.forEach(section => {
+          section.hidden = Number(section.dataset.activityWeek) !== weekNumber;
+        });
+        document.title = `Children’s Activities — Advent Week ${weekNumber}`;
+      }
     }
   </script>
 </BaseLayout>
