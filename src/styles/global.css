@@ -356,3 +356,39 @@
 .activities-hero h1 { font-size: clamp(32px, 9vw, 43px); margin: 12px auto 3px; }
 .activities-hero h1 em { display: inline; }
 .activities-main { padding-top: 17px; }
+
+/* Optional Bible references within the Week 2 peace-dove craft.
+   Kept collapsed so the hands-on instructions remain easy to scan. */
+.activity-copy .dove-bible-notes {
+  margin-top: 22px;
+  border: 1px solid rgba(237,199,131,.24);
+  background: rgba(237,199,131,.035);
+  border-radius: 12px;
+  padding: 0 15px;
+}
+.activity-copy .dove-bible-notes summary {
+  list-style: none;
+  padding: 15px 0;
+  cursor: pointer;
+  color: #efd3a5;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.activity-copy .dove-bible-notes summary::-webkit-details-marker { display: none; }
+.activity-copy .dove-bible-notes summary::after {
+  content: '+';
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+}
+.activity-copy .dove-bible-notes[open] summary::after { content: '−'; }
+.activity-copy .dove-bible-notes summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.activity-copy .dove-bible-notes-body { border-top: 1px solid var(--line); padding: 4px 0 13px; }
+.activity-copy .dove-bible-notes-body p { margin: 13px 0; }
