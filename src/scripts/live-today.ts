@@ -27,6 +27,7 @@ if (app?.dataset.liveHome === 'true') {
     const label = document.querySelector<HTMLElement>('#display-date');
     const calendarButton = document.querySelector<HTMLButtonElement>('#open-calendar');
     const readingsLink = document.querySelector<HTMLAnchorElement>('#daily-mass-readings');
+    const childrensLink = document.querySelector<HTMLAnchorElement>('#childrens-activities-link');
     const art = document.querySelector<HTMLElement>('#daily-art');
 
     if (!season || !quote || !label || !calendarButton || !art) return false;
@@ -59,6 +60,11 @@ if (app?.dataset.liveHome === 'true') {
     if (readingsLink) {
       readingsLink.href = `https://bible.usccb.org/bible/readings/${month}${dayNumber}${year.slice(-2)}.cfm`;
       readingsLink.setAttribute('aria-label', `Daily Mass readings for ${day.date} on USCCB (opens in a new tab)`);
+    }
+    if (childrensLink) {
+      const activitiesUrl = new URL('childrens-activities/', window.location.origin + homeUrl);
+      activitiesUrl.searchParams.set('from', day.date);
+      childrensLink.href = activitiesUrl.pathname + activitiesUrl.search;
     }
     document.title = `Advent — ${day.observance}`;
 

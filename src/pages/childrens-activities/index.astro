@@ -3,8 +3,8 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { RELEASE_DATE } from '../../data/date-navigation';
 
-// Only weeks that have started are included in the generated public page.
-// New Week 2 activities can be added gradually, without empty placeholders.
+// Weekly content is generated ahead of time, but the display follows the
+// selected Advent date. Additional activities can be added without placeholders.
 const weekDefinitions = [
   { id: 'advent-2026-week-1', number: 1, theme: 'Hope', starts: '2026-11-29' },
   { id: 'advent-2026-week-2', number: 2, theme: 'Peace', starts: '2026-12-06' },
@@ -37,8 +37,8 @@ const decorativeMarks = ['☾', '✧', '✦', '♡'];
     </header>
 
     <main class="activities-main">
-      {weeks.map((week, weekIndex) => (
-        <div class="activities-week" data-activity-week={week.number} hidden={weekIndex !== weeks.length - 1}>
+      {weeks.map((week) => (
+        <div class="activities-week" data-activity-week={week.number} hidden={week.number !== currentWeek.number}>
           <div class="activities-hero">
             <h1>Week {week.number}: <em>{week.theme}</em></h1>
           </div>

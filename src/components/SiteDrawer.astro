@@ -19,7 +19,7 @@ const massReadingsUrl = `https://bible.usccb.org/bible/readings/${month}${dayOfM
       <span>Daily Mass readings</span><span class="nav-arrow" aria-hidden="true">↗</span>
     </a>
     {navigation.map(item => (
-      <a class="nav-item" href={`${basePath}${item.href}?from=${date}`}>
+      <a class="nav-item" id={item.id === 'childrens-activities' ? 'childrens-activities-link' : undefined} href={`${basePath}${item.href}?from=${date}`}>
         <span class="nav-symbol" aria-hidden="true">{item.symbol}</span>
         <span>{item.label}</span><span class="nav-arrow" aria-hidden="true">›</span>
       </a>
