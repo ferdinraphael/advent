@@ -17,3 +17,7 @@ Involve your child in decorating your home for Christmas. Let them experience th
 2. Let them participate in small tasks, such as choosing where to hang ornaments, arranging decorations or helping set up the crib.
 3. Encourage everyone to work together, taking turns and helping one another.
 4. Enjoy preparing your home for Christmas together, and take a few photos with your child to capture these special moments!
+
+### Optional: Stars in a Jar
+
+If your family is collecting stars, your child can add an extra star for helping prepare your home for Christmas.

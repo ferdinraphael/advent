@@ -8,9 +8,10 @@ import { RELEASE_DATE } from '../../data/date-navigation';
 const weekDefinitions = [
   { id: 'advent-2026-week-1', number: 1, theme: 'Hope', starts: '2026-11-29' },
   { id: 'advent-2026-week-2', number: 2, theme: 'Peace', starts: '2026-12-06' },
+  { id: 'advent-2026-week-3', number: 3, theme: 'Joy', starts: '2026-12-13' },
 ];
-// Both weeks are built into this public page so Week 2 can become visible on
-// December 6 IST even if a scheduled GitHub Pages rebuild is delayed.
+// Upcoming weeks are included in the generated page and hidden until their
+// starting date in India, so a delayed daily deployment does not delay them.
 const weeks = await Promise.all(weekDefinitions.map(async week => {
   const entries = (await getCollection('childrensActivities', entry => entry.data.week === week.id))
     .sort((a, b) => a.data.order - b.data.order);
@@ -38,7 +39,7 @@ const decorativeMarks = ['☾', '✧', '✦', '♡'];
 
     <main class="activities-main">
       {weeks.map((week) => (
-        <div class="activities-week" data-activity-week={week.number} hidden={week.number !== currentWeek.number}>
+        <div class="activities-week" data-activity-week={week.number} data-activity-starts={week.starts} hidden={week.number !== currentWeek.number}>
           <div class="activities-hero">
             <h1>Week {week.number}: <em>{week.theme}</em></h1>
           </div>
@@ -83,11 +84,13 @@ const decorativeMarks = ['☾', '✧', '✦', '♡'];
     }
     const showWeek = () => {
       const currentDate = from && selectedDate === from ? selectedDate : indiaDate();
-      const weekNumber = currentDate >= '2026-12-06' ? 2 : 1;
       const sections = [...document.querySelectorAll<HTMLElement>('[data-activity-week]')];
+      const activeSection = sections.filter(section => (section.dataset.activityStarts ?? '9999-99-99') <= currentDate).at(-1);
+      if (!activeSection) return;
       sections.forEach(section => {
-        section.hidden = Number(section.dataset.activityWeek) !== weekNumber;
+        section.hidden = section !== activeSection;
       });
+      const weekNumber = activeSection.dataset.activityWeek;
       document.title = `Children’s Activities — Advent Week ${weekNumber}`;
     };
     showWeek();
