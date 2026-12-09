@@ -392,3 +392,37 @@
 }
 .activity-copy .dove-bible-notes-body { border-top: 1px solid var(--line); padding: 4px 0 13px; }
 .activity-copy .dove-bible-notes-body p { margin: 13px 0; }
+
+
+/* Week navigation: published weeks only, no future-week spoilers. */
+.activities-weeks {
+  display: flex;
+  gap: 7px;
+  margin: 0 auto 23px;
+  max-width: 440px;
+}
+.activities-week-button {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid rgba(236, 211, 246, .18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .035);
+  color: #cdbed7;
+  padding: 10px 5px;
+  text-align: center;
+  font: 600 12px/1.3 ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+}
+.activities-week-button small {
+  display: block;
+  font: normal 11px/1.4 Georgia, serif;
+  margin-top: 2px;
+}
+.activities-week-button[aria-pressed="true"] {
+  border-color: rgba(237,199,131,.65);
+  color: #fff0df;
+  background: rgba(237,199,131,.12);
+}
+.activities-week-button:hover:not([aria-pressed="true"]) { background: rgba(255,255,255,.07); }
+.activities-week-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.activities-week-button[hidden] { display: none; }
