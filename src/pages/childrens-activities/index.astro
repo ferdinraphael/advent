@@ -38,6 +38,17 @@ const decorativeMarks = ['☾', '✧', '✦', '♡'];
     </header>
 
     <main class="activities-main">
+      <nav class="activities-weeks" aria-label="Choose Advent week">
+        {weeks.map(week => (
+          <button type="button" class="activities-week-button"
+            data-week-choice={week.number} data-week-starts={week.starts}
+            aria-pressed={week.number === currentWeek.number ? 'true' : 'false'}
+            hidden={week.starts > RELEASE_DATE}>
+            <span>Week {week.number}</span>
+            <small>{week.theme}</small>
+          </button>
+        ))}
+      </nav>
       {weeks.map((week) => (
         <div class="activities-week" data-activity-week={week.number} data-activity-starts={week.starts} hidden={week.number !== currentWeek.number}>
           <div class="activities-hero">
@@ -82,17 +93,39 @@ const decorativeMarks = ['☾', '✧', '✦', '♡'];
     if (back && from && selectedDate === from && from < today) {
       back.href = dateHref(from, base);
     }
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-activity-week]')];
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-week-choice]')];
+    const params = new URLSearchParams(window.location.search);
+    let chosenWeek = Number(params.get('week')) || null;
+
     const showWeek = () => {
-      const currentDate = from && selectedDate === from ? selectedDate : indiaDate();
-      const sections = [...document.querySelectorAll<HTMLElement>('[data-activity-week]')];
-      const activeSection = sections.filter(section => (section.dataset.activityStarts ?? '9999-99-99') <= currentDate).at(-1);
-      if (!activeSection) return;
-      sections.forEach(section => {
-        section.hidden = section !== activeSection;
+      const currentDate = indiaDate();
+      const releasedSections = sections.filter(section =>
+        (section.dataset.activityStarts ?? '9999-99-99') <= currentDate
+      );
+      if (!releasedSections.length) return;
+      const contextDate = from && selectedDate === from ? selectedDate : currentDate;
+      const contextWeek = releasedSections.filter(section =>
+        (section.dataset.activityStarts ?? '9999-99-99') <= contextDate
+      ).at(-1) ?? releasedSections[0];
+      const selected = releasedSections.find(section =>
+        Number(section.dataset.activityWeek) === chosenWeek
+      ) ?? contextWeek;
+      sections.forEach(section => { section.hidden = section !== selected; });
+      buttons.forEach(button => {
+        button.hidden = (button.dataset.weekStarts ?? '9999-99-99') > currentDate;
+        button.setAttribute('aria-pressed',
+          String(button.dataset.weekChoice === selected.dataset.activityWeek));
       });
-      const weekNumber = activeSection.dataset.activityWeek;
-      document.title = `Children’s Activities — Advent Week ${weekNumber}`;
+      document.title = 'Children’s Activities — Advent Week ' + selected.dataset.activityWeek;
     };
+    buttons.forEach(button => button.addEventListener('click', () => {
+      if (button.hidden) return;
+      chosenWeek = Number(button.dataset.weekChoice);
+      params.set('week', String(chosenWeek));
+      window.history.replaceState(null, '', window.location.pathname + '?' + params.toString());
+      showWeek();
+    }));
     showWeek();
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) showWeek();
