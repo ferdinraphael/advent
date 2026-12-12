@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-15",
+  "season": "advent",
+  "seasonLabel": "Third Week of Advent",
+  "observance": "Tuesday · Advent Week 3",
+  "theme": "The gift of gratitude",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 3,
+    "caption": "Three lights · joy in our hearts"
+  },
+  "thought": "Gratitude can make us more aware of how blessed we already are.",
+  "source": {
+    "reference": "1 Thessalonians 5:16–18",
+    "url": "https://www.biblegateway.com/passage/?search=1%20Thessalonians%205%3A16%E2%80%9318&version=NRSVCE"
+  }
+}

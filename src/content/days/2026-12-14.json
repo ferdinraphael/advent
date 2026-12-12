@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-14",
+  "season": "advent",
+  "seasonLabel": "Third Week of Advent",
+  "observance": "Monday · Advent Week 3",
+  "theme": "Ordinary blessings",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 3,
+    "caption": "Three lights · joy in our hearts"
+  },
+  "thought": "We often search for extraordinary reasons to be joyful, overlooking the ordinary blessings that quietly fill our lives.",
+  "source": {
+    "reference": "James 1:17",
+    "url": "https://www.biblegateway.com/passage/?search=James%201%3A17&version=NRSVCE"
+  }
+}

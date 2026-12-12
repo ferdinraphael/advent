@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-18",
+  "season": "advent",
+  "seasonLabel": "Third Week of Advent",
+  "observance": "Friday · Advent Week 3",
+  "theme": "Small acts of kindness",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 3,
+    "caption": "Three lights · joy in our hearts"
+  },
+  "thought": "A small kindness may seem ordinary to the giver, yet become a moment of unexpected joy to the one who receives it.",
+  "source": {
+    "reference": "Galatians 6:9–10",
+    "url": "https://www.biblegateway.com/passage/?search=Galatians%206%3A9%E2%80%9310&version=NRSVCE"
+  }
+}

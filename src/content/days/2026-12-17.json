@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "season": "advent",
+  "seasonLabel": "Third Week of Advent",
+  "observance": "Thursday · Advent Week 3",
+  "theme": "The gift of presence",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 3,
+    "caption": "Three lights · joy in our hearts"
+  },
+  "thought": "Sometimes our presence is a greater gift than anything we bring.",
+  "source": {
+    "reference": "Luke 1:39–45",
+    "url": "https://www.biblegateway.com/passage/?search=Luke%201%3A39%E2%80%9345&version=NRSVCE"
+  }
+}

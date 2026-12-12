@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-19",
+  "season": "advent",
+  "seasonLabel": "Third Week of Advent",
+  "observance": "Saturday · Advent Week 3",
+  "theme": "Loved by God",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 3,
+    "caption": "Three lights · joy in our hearts"
+  },
+  "thought": "Knowing that we are loved by God gives us a reason to remain joyful even when circumstances change.",
+  "source": {
+    "reference": "Romans 8:38–39",
+    "url": "https://www.biblegateway.com/passage/?search=Romans%208%3A38%E2%80%9339&version=NRSVCE"
+  }
+}
