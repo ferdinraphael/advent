@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-16",
+  "season": "advent",
+  "seasonLabel": "Third Week of Advent",
+  "observance": "Wednesday · Advent Week 3",
+  "theme": "He comes to us",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 3,
+    "caption": "Three lights · joy in our hearts"
+  },
+  "thought": "There is a special joy in knowing that we do not have to find our way to God alone. He has already chosen to come to us.",
+  "source": {
+    "reference": "John 1:14",
+    "url": "https://www.biblegateway.com/passage/?search=John%201%3A14&version=NRSVCE"
+  }
+}
