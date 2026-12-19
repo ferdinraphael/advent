@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-20",
+  "season": "advent",
+  "seasonLabel": "Fourth Sunday of Advent",
+  "observance": "Fourth Sunday of Advent",
+  "theme": "Love draws near",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 4,
+    "caption": "Four lights · the promise of love"
+  },
+  "thought": "What began as a small light of hope now shines with the promise of a love that came looking for us.",
+  "source": {
+    "reference": "Luke 1:26–38",
+    "url": "https://www.biblegateway.com/passage/?search=Luke%201%3A26-38&version=NRSVCE"
+  }
+}
