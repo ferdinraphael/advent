@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-22",
+  "season": "advent",
+  "seasonLabel": "Fourth Week of Advent",
+  "observance": "Tuesday · Advent Week 4",
+  "theme": "Love brings peace",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 4,
+    "caption": "Four lights · the peace of being loved"
+  },
+  "thought": "Knowing that we are loved can sometimes be enough to bring peace to a troubled heart",
+  "source": {
+    "reference": "1 John 4:16–18",
+    "url": "https://www.biblegateway.com/passage/?search=1%20John%204%3A16-18&version=NRSVCE"
+  }
+}
