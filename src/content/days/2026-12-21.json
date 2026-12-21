@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-21",
+  "season": "advent",
+  "seasonLabel": "Fourth Week of Advent",
+  "observance": "Monday · Advent Week 4",
+  "theme": "Love inspires hope",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 4,
+    "caption": "Four lights · love inspires hope"
+  },
+  "thought": "Sometimes, the smallest expression of love can become the greatest reason for someone to hope.",
+  "source": {
+    "reference": "1 John 4:7–12",
+    "url": "https://www.biblegateway.com/passage/?search=1%20John%204%3A7-12&version=NRSVCE"
+  }
+}

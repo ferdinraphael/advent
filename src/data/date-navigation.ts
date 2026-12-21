@@ -1,6 +1,6 @@
 /** Publishing dates follow India Standard Time (Asia/Kolkata). */
 export const FIRST_ADVENT_DAY = '2026-11-29';
-export const LAST_PREPARED_DAY = '2026-12-20';
+export const LAST_PREPARED_DAY = '2026-12-21';
 
 export function indiaDate(now = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {
