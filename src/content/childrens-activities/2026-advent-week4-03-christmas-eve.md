@@ -1,6 +1,6 @@
 ---
 week: advent-2026-week-4
-order: 4
+order: 3
 title: Welcoming Jesus on Christmas Eve
 summary: Bring your Advent stars, peace dove and favourite carol together for a simple family moment on Christmas Eve.
 categories:
