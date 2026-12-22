@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-23",
+  "season": "advent",
+  "seasonLabel": "Fourth Week of Advent",
+  "observance": "Wednesday · Advent Week 4",
+  "theme": "Love opens our hearts to joy",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 4,
+    "caption": "Four lights · love and joy"
+  },
+  "thought": "Love has a way of opening our hearts to joys we might never have discovered on our own.",
+  "source": {
+    "reference": "John 15:9–11",
+    "url": "https://www.biblegateway.com/passage/?search=John%2015%3A9-11&version=NRSVCE"
+  }
+}
