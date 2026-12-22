@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-24",
+  "season": "advent",
+  "seasonLabel": "Christmas Eve · Fourth Week of Advent",
+  "observance": "Christmas Eve",
+  "theme": "God's love at the heart of Advent",
+  "visualColor": "violet",
+  "art": {
+    "kind": "advent-wreath",
+    "week": 4,
+    "caption": "Four lights · hope, peace, joy and love"
+  },
+  "thought": "As we prepare to welcome Jesus, we remember that God's love is the reason we can hope, find peace and rejoice.",
+  "source": {
+    "reference": "1 John 4:9–10",
+    "url": "https://www.biblegateway.com/passage/?search=1%20John%204%3A9-10&version=NRSVCE"
+  }
+}
