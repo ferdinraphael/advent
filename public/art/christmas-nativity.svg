@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 350" role="img" aria-labelledby="title desc">
+<title id="title">The Nativity of Jesus</title><desc id="desc">Minimalist line artwork of Mary and Joseph gathered around the infant Jesus in a manger, beneath a gold star, in a simple stable.</desc>
+<defs>
+<linearGradient id="maryMantle" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#a9c0c4"/><stop offset="1" stop-color="#728e9c"/></linearGradient>
+<linearGradient id="robe" x1="0" y1="0" x2="0.7" y2="1"><stop stop-color="#fff6e7"/><stop offset="1" stop-color="#deccb6"/></linearGradient>
+<linearGradient id="joseph" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#aa8b73"/><stop offset="1" stop-color="#786857"/></linearGradient>
+<radialGradient id="light" cx="50%" cy="78%" r="62%"><stop stop-color="#f1c471" stop-opacity=".34"/><stop offset="0.42" stop-color="#e8ad54" stop-opacity=".18"/><stop offset="1" stop-color="#c77735" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="214" cy="228" rx="188" ry="108" fill="url(#light)"/>
+<g stroke="#c59f62" stroke-width="2.1" fill="none" stroke-linecap="round" opacity=".9"><path d="M214 21 L214 4 M214 59 L214 79 M177 40 L160 40 M250 40 L268 40 M188 15 L175 2 M240 15 L254 2 M188 65 L176 78 M240 65 L252 78"/></g>
+<path d="M214 15 L220 31 L238 32 L224 43 L228 61 L214 51 L200 61 L204 43 L190 32 L208 31Z" fill="#f0cc84" stroke="#d9ae66" stroke-width="1.4" stroke-linejoin="round"/>
+<g stroke="#b99468" stroke-width="3" stroke-linejoin="round" opacity=".8" fill="none"><path d="M55 193 L214 95 L374 193"/><path d="M75 182 L75 296 M355 182 L355 296"/></g>
+<path d="M55 194 L214 96 L374 194" fill="none" stroke="#d7b178" stroke-width="1.2" opacity=".5"/>
+<path d="M110 295 Q214 302 320 295" fill="none" stroke="#a98c70" stroke-width="1.5" opacity=".45"/>
+<path d="M133 168 Q109 175 102 204 L77 286 Q80 302 106 304 L177 303 Q188 289 181 270 L166 190 Q157 171 133 168Z" fill="url(#maryMantle)" stroke="#acaaa4" stroke-width="2.1"/>
+<path d="M131 173 Q115 189 121 211 L109 288 Q125 298 163 294 L160 222 Q159 193 149 179Z" fill="url(#robe)" stroke="#c3b2a0" stroke-width="1.7"/>
+<path d="M122 161 Q123 144 138 140 Q154 140 161 152 L165 171 Q158 188 143 190 Q125 184 122 161Z" fill="#f2dcc8" stroke="#bca392" stroke-width="1.7"/>
+<path d="M117 160 Q118 137 136 130 Q154 129 163 148 Q167 158 170 174 L160 190 Q148 177 149 151 Q137 164 121 167Z" fill="#88a5b2" stroke="#b2a69a" stroke-width="1.9"/>
+<path d="M131 165 Q137 171 145 166" fill="none" stroke="#a78776" stroke-width="1.3" stroke-linecap="round"/><path d="M141 177 L145 180" stroke="#ac8e7d" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M154 210 Q166 218 180 236" stroke="#b9ac9f" stroke-width="17" stroke-linecap="round"/>
+<path d="M154 210 Q166 218 180 236" stroke="#f2e7d4" stroke-width="12" stroke-linecap="round"/>
+<path d="M182 234 Q186 238 188 242" stroke="#efd4bb" stroke-width="7" stroke-linecap="round"/>
+<path d="M287 161 Q314 163 326 189 L344 286 Q333 307 307 304 L251 300 Q247 274 259 222 L262 184Z" fill="url(#joseph)" stroke="#ac9684" stroke-width="2.1"/>
+<path d="M277 181 Q281 180 294 187 L305 294 Q282 301 263 294 L264 212Z" fill="#c6b19b" stroke="#a9917f" stroke-width="1.6"/>
+<path d="M271 147 Q275 132 290 132 Q306 133 311 146 L308 170 Q299 186 285 183 Q272 176 271 147Z" fill="#ead1ba" stroke="#b69b88" stroke-width="1.8"/>
+<path d="M269 145 Q267 130 282 123 Q303 119 314 139 L312 153 L301 146 Q287 148 278 141Z" fill="#6a5648" stroke="#8e7969" stroke-width="1.7"/>
+<path d="M277 160 Q288 177 305 156 Q307 171 291 180 Q279 173 277 160Z" fill="#896d5a" opacity=".8"/>
+<path d="M284 152 Q288 154 293 152" fill="none" stroke="#ac8a75" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M275 216 Q257 223 243 240" stroke="#ad927c" stroke-width="17" stroke-linecap="round"/><path d="M275 216 Q257 223 243 240" stroke="#d2bba4" stroke-width="12" stroke-linecap="round"/><path d="M246 237 Q242 240 240 244" stroke="#efd4bb" stroke-width="7" stroke-linecap="round"/>
+<path d="M320 179 L336 295" stroke="#9e8469" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="214" cy="246" rx="68" ry="38" fill="url(#light)" opacity=".85"/>
+<path d="M174 258 L253 258 L242 289 L185 289Z" fill="#b38e69" stroke="#d3ab78" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M171 258 Q213 247 256 258" fill="none" stroke="#ead0a2" stroke-width="6" stroke-linecap="round"/>
+<g stroke="#dec095" stroke-width="1.8" opacity=".8"><path d="M180 266 L188 286 M196 261 L200 289 M216 260 L216 289 M235 261 L228 289 M250 263 L241 285"/></g>
+<path d="M187 288 L180 307 M240 288 L247 307" stroke="#c2a077" stroke-width="4" stroke-linecap="round"/>
+<path d="M193 245 Q207 236 223 243 L239 255 Q220 268 194 258Z" fill="#faf0dc" stroke="#c8ad8e" stroke-width="1.8"/>
+<path d="M198 236 Q197 224 209 219 Q221 219 227 231 Q225 243 215 246 Q202 245 198 236Z" fill="#f4d9be" stroke="#bfa28e" stroke-width="1.8"/>
+<path d="M206 234 L209 234 M217 234 L220 233" stroke="#a78b7a" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M204 248 Q218 250 235 255" fill="none" stroke="#d0b89f" stroke-width="1.5"/>
+<g fill="none" stroke="#d4b37e" stroke-width="1.4" opacity=".8"><path d="M164 307 Q213 317 263 307"/><path d="M143 316 Q212 328 283 315" opacity=".45"/></g>
+</svg>

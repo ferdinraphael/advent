@@ -426,3 +426,33 @@
 .activities-week-button:hover:not([aria-pressed="true"]) { background: rgba(255,255,255,.07); }
 .activities-week-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .activities-week-button[hidden] { display: none; }
+
+
+/* Christmas Day styling: separate season with no Advent wreath. */
+html:has(.app[data-season="christmas"]),
+body:has(.app[data-season="christmas"]) { background: #0f1430; }
+.app[data-season="christmas"] {
+  --cream: #fff6ea; --soft: #ead9c1; --muted: #c7c0b6; --gold: #efc77f; --focus: #f6d49c;
+  background:
+    radial-gradient(ellipse 86% 36% at 50% 58%, rgba(244,190,98,.22), transparent 66%),
+    radial-gradient(ellipse 118% 48% at 50% 92%, rgba(244,177,77,.12), transparent 64%),
+    linear-gradient(180deg, #1c2353 0%, #171d48 48%, #101735 100%);
+}
+.app[data-season="christmas"]::before { background: linear-gradient(90deg, transparent, rgba(239,213,168,.16), transparent); }
+.app[data-season="christmas"] .brand,
+.app[data-season="christmas"] .season { color: #efd59e; }
+.app[data-season="christmas"] .menu-icon span { background: #e9d9c4; }
+.app[data-season="christmas"] .date-button { color: #e2d5c4; }
+.app[data-season="christmas"] .date-status { color: #efc77f; }
+.app[data-season="christmas"] .rule { background: #d8b374; opacity: .85; }
+.app[data-season="christmas"] .thought-label { color: #c8c1b7; }
+.app[data-season="christmas"] blockquote { color: #fff3e4; }
+.app[data-season="christmas"] .drawer { background: #1c2346; }
+.app[data-season="christmas"] .calendar-dialog { background: #202746; }
+.art-nativity { width: min(100%, 410px); height: clamp(240px,41vh,360px); margin: clamp(8px,2.5vh,18px) auto 4px; }
+.art-nativity img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(0,0,0,.10)); }
+.art-nativity + .art-caption { margin-top: 0; color: #e0c69c; }
+@media (max-height:710px) {
+  .art-nativity { height: clamp(170px,34vh,260px); margin-top: 6px; }
+}
+@media (max-height:520px) { .art-nativity { height: 165px; } }
