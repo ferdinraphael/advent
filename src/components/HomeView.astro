@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import AdventWreath from './AdventWreath.astro';
 import ImmaculateConception from './ImmaculateConception.astro';
+import ChristmasNativity from './ChristmasNativity.astro';
 
 interface Props { day: CollectionEntry<'days'>['data']; }
 const { day } = Astro.props;
@@ -13,7 +14,7 @@ const { day } = Astro.props;
     {day.art.kind === 'advent-wreath' ? (
       <AdventWreath week={day.art.week as 1 | 2 | 3 | 4} />
     ) : (
-      day.art.key === 'immaculate-conception' ? <ImmaculateConception /> : (
+      day.art.key === 'immaculate-conception' ? <ImmaculateConception /> : day.art.key === 'christmas-nativity' ? <ChristmasNativity /> : (
         <div class="art" role="img" aria-label="Artwork for this celebration has not been created yet">
           <span class="placeholder-symbol" aria-hidden="true">✧</span>
         </div>
@@ -28,3 +29,4 @@ const { day } = Astro.props;
 <!-- Artwork templates allow a late daily release to use the correct Advent week without a build. -->
 <template id="wreath-art-template"><AdventWreath week={1} /></template>
 <template id="immaculate-art-template"><ImmaculateConception /></template>
+<template id="christmas-art-template"><ChristmasNativity /></template>

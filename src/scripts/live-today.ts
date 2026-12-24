@@ -31,7 +31,9 @@ if (app?.dataset.liveHome === 'true') {
     const art = document.querySelector<HTMLElement>('#daily-art');
 
     if (!season || !quote || !label || !calendarButton || !art) return false;
-    const templateId = day.art.kind === 'special-day' && day.art.key === 'immaculate-conception'
+    const templateId = day.art.kind === 'special-day' && day.art.key === 'christmas-nativity'
+      ? 'christmas-art-template'
+      : day.art.kind === 'special-day' && day.art.key === 'immaculate-conception'
       ? 'immaculate-art-template' : 'wreath-art-template';
     const template = document.getElementById(templateId) as HTMLTemplateElement | null;
     if (!template) return false;
@@ -52,6 +54,15 @@ if (app?.dataset.liveHome === 'true') {
     art.replaceChildren(fragment);
     app!.dataset.contentDate = day.date;
     app!.dataset.visualColor = day.visualColor;
+    app!.dataset.season = day.season;
+    const brand = document.querySelector<HTMLElement>('.brand');
+    if (brand) brand.textContent = day.season.toUpperCase();
+    const drawerSubtitle = document.querySelector<HTMLElement>('#drawer-season-subtitle');
+    if (drawerSubtitle) drawerSubtitle.textContent = day.season === 'christmas' ? 'Christmas, a season of joy' : 'Advent, one day at a time';
+    const calendarEyebrow = document.querySelector<HTMLElement>('#calendar-season-eyebrow');
+    if (calendarEyebrow) calendarEyebrow.textContent = day.season === 'christmas' ? 'Advent & Christmas 2026' : 'Advent 2026';
+    const calendarFooter = document.querySelector<HTMLElement>('#calendar-season-footer');
+    if (calendarFooter) calendarFooter.textContent = day.season === 'christmas' ? 'You can revisit the days of Advent and Christmas Day.' : 'You can revisit past days. New days appear as Advent unfolds.';
     season.textContent = day.seasonLabel;
     quote.textContent = `“${day.thought}”`;
     label.textContent = dateLabel(day.date);
@@ -66,7 +77,7 @@ if (app?.dataset.liveHome === 'true') {
       activitiesUrl.searchParams.set('from', day.date);
       childrensLink.href = activitiesUrl.pathname + activitiesUrl.search;
     }
-    document.title = `Advent — ${day.observance}`;
+    document.title = `${day.season === 'christmas' ? 'Christmas' : 'Advent'} — ${day.observance}`;
 
     // The previous published day now has a dated archive URL.
     // Today's unreleased static URL stays unlinked: / is always the canonical today.

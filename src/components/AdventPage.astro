@@ -12,11 +12,11 @@ interface Props {
 }
 const { day, availableDates, isLive } = Astro.props;
 ---
-<BaseLayout title={`Advent — ${day.observance}`} description="A quiet Catholic Advent companion, one day at a time.">
-  <div class="app" id="app" data-visual-color={day.visualColor} data-live-home={isLive ? "true" : "false"} data-content-date={day.date} data-home-url={import.meta.env.BASE_URL}>
+<BaseLayout title={`${day.season === 'christmas' ? 'Christmas' : 'Advent'} — ${day.observance}`} description={day.season === 'christmas' ? 'Celebrate the Nativity of Our Lord.' : 'A quiet Catholic Advent companion, one day at a time.'}>
+  <div class="app" id="app" data-season={day.season} data-visual-color={day.visualColor} data-live-home={isLive ? "true" : "false"} data-content-date={day.date} data-home-url={import.meta.env.BASE_URL}>
     <SiteHeader date={day.date} season={day.season} isLive={isLive} />
     <HomeView day={day} />
-    <SiteDrawer date={day.date} />
+    <SiteDrawer date={day.date} season={day.season} />
     <DatePicker selectedDate={day.date} availableDates={availableDates} />
   </div>
   <script>

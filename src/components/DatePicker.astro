@@ -13,7 +13,7 @@ const liveHomeUrl = basePath.endsWith('/') ? basePath : `${basePath}/`;
 <section class="calendar-dialog" id="calendar-dialog" role="dialog" aria-modal="true" aria-labelledby="calendar-title" aria-hidden="true" inert>
   <div class="calendar-head">
     <div>
-      <p class="calendar-eyebrow">Advent 2026</p>
+      <p class="calendar-eyebrow" id="calendar-season-eyebrow">{selectedDate >= '2026-12-25' ? 'Advent & Christmas 2026' : 'Advent 2026'}</p>
       <h2 id="calendar-title">Choose a day</h2>
     </div>
     <button type="button" class="close-button" id="calendar-close" aria-label="Close date picker">×</button>
@@ -48,6 +48,6 @@ const liveHomeUrl = basePath.endsWith('/') ? basePath : `${basePath}/`;
     <span><i class="legend-dot" aria-hidden="true"></i>Available day</span>
     <span class="legend-muted">Future days unavailable</span>
   </div>
-  <p class="calendar-footer">You can revisit past days. New days appear as Advent unfolds.</p>
+  <p class="calendar-footer" id="calendar-season-footer">{selectedDate >= '2026-12-25' ? 'You can revisit the days of Advent and Christmas Day.' : 'You can revisit past days. New days appear as Advent unfolds.'}</p>
 </section>
 <script>import '../scripts/date-picker';</script>

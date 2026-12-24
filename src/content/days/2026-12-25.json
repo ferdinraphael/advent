@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-25",
+  "season": "christmas",
+  "seasonLabel": "Christmas Day",
+  "observance": "The Nativity of Our Lord",
+  "theme": "God gives us Himself",
+  "visualColor": "christmas",
+  "art": {
+    "kind": "special-day",
+    "key": "christmas-nativity",
+    "caption": "The Nativity of Our Lord"
+  },
+  "thought": "Of all the ways God could have revealed His love to the world, He chose to give us Himself.",
+  "source": {
+    "reference": "John 1:14",
+    "url": "https://www.biblegateway.com/passage/?search=John%201%3A14&version=NRSVCE"
+  }
+}

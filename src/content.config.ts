@@ -12,7 +12,7 @@ const days = defineCollection({
     observance: z.string().min(1),
     theme: z.string().min(1),
     // Editorial homepage palette, not necessarily the Mass vestment colour on this date.
-    visualColor: z.enum(['violet', 'rose', 'white', 'red', 'green']),
+    visualColor: z.enum(['violet', 'rose', 'white', 'red', 'green', 'christmas']),
     art: z.discriminatedUnion('kind', [
       z.object({ kind: z.literal('advent-wreath'), week: z.number().int().min(1).max(4), caption: z.string() }),
       z.object({ kind: z.literal('special-day'), key: z.string(), caption: z.string() }),
