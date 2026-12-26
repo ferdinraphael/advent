@@ -21,6 +21,15 @@ if (app?.dataset.liveHome === 'true') {
   let shownDate = buildDate;
   let checking = false;
 
+  // A featured final day can stay on the homepage after its calendar date.
+  // Only describe the displayed date as Today while it really is today in India.
+  function syncDateStatus() {
+    if (!status) return;
+    status.textContent = 'Today';
+    status.style.display = shownDate === indiaDate() ? '' : 'none';
+  }
+  syncDateStatus();
+
   function showDay(day: DayData) {
     const season = document.querySelector<HTMLElement>('#day-season');
     const quote = document.querySelector<HTMLElement>('#day-quote');
@@ -105,8 +114,8 @@ if (app?.dataset.liveHome === 'true') {
       link.removeAttribute('title');
       document.dispatchEvent(new CustomEvent('advent:show-month', {detail: day.date.slice(0, 7)}));
     }
-    if (status) status.textContent = 'Today';
     shownDate = day.date;
+    syncDateStatus();
     return true;
   }
 
@@ -128,7 +137,7 @@ if (app?.dataset.liveHome === 'true') {
       }
       showDay(day);
     } catch {
-      if (status) status.textContent = 'Latest available';
+      syncDateStatus();
       // Continue showing a truthful date and try again when the page gains focus.
     } finally {
       checking = false;
@@ -151,6 +160,7 @@ if (app?.dataset.liveHome === 'true') {
   }
 
   const refresh = () => {
+    syncDateStatus();
     void checkForNewDay().then(checkDeployment);
   };
   window.addEventListener('pageshow', refresh);

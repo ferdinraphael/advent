@@ -1,9 +1,11 @@
 ---
-import { dateLabel } from '../data/date-navigation';
+import { dateLabel, indiaDate } from '../data/date-navigation';
 interface Props { date: string; season: string; isLive: boolean; }
 const { date, season, isLive } = Astro.props;
 const homeUrl = import.meta.env.BASE_URL;
 const formatted = dateLabel(date);
+const isActuallyToday = date === indiaDate();
+const isAfterChristmasDay = indiaDate() > '2026-12-25';
 ---
 <header class="topbar">
   <button class="menu-button" type="button" id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
@@ -15,9 +17,9 @@ const formatted = dateLabel(date);
       <span id="display-date">{formatted}</span>
     </button>
     {isLive ? (
-      <span class="date-status" id="date-status">Today</span>
+      <span class="date-status" id="date-status" style:display={isActuallyToday ? undefined : "none"}>Today</span>
     ) : (
-      <a class="date-status date-return" href={homeUrl}>Back to today</a>
+      <a class="date-status date-return" href={homeUrl}>{isAfterChristmasDay ? "Back to Christmas" : "Back to today"}</a>
     )}
   </div>
 </header>
